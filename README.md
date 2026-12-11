@@ -1,13 +1,26 @@
-﻿# 一息 · 网页版
+# 一息（Web 构建）
 
-Godot 4.7 导出的 Web 构建。
+《一息》Godot 4.7 Web 导出版本。
 
-- 入口：index.html
-- 玩法：按住战场蓄力，拖动定斩，松手出刀；轻点闪步。
-- 键盘：空格/回车出刀，Esc 暂停。
+## 在线试玩
 
-如果启用了 Gitee Pages，访问：
+**https://xiaoxuyyds.github.io/yixi/**
 
-https://xhd13155508710.gitee.io/yixi/
+首次打开需要加载约 39MB 的 wasm，通常 30–60 秒；之后浏览器会缓存。
 
-> 首次部署需在 Gitee 仓库「服务 → Gitee Pages」中启动或更新部署。
+- 手机横屏/竖屏均可，推荐竖屏。
+- 按住蓄力、拖动定斩、松手出刀；轻点闪步。
+- 进度保存在浏览器 localStorage。
+
+## 说明
+
+- 本仓库是构建产物，源码在本地 Godot 工程。
+- `index.wasm` 被拆成 `wasm.part0..2`，由 `loader.js` 从 jsDelivr 拼接加载，以避开 GitHub Pages 在国内的慢速。
+- Gitee Pages 服务已下线，本仓库仅作国内镜像。
+
+## 本地运行
+
+```powershell
+node serve.js
+# http://127.0.0.1:8090
+```
